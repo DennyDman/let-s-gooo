@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bhavisha ❤️</title>
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+
+/* Body */
+body {
+  height:100vh;
+  background: linear-gradient(135deg,#ff4d6d,#ff8fa3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  overflow:hidden;
+  position: relative;
+}
+
+/* Flying Hearts */
+.flying-hearts {
+  position: fixed;
+  top:0; left:0; width:100%; height:100%;
+  pointer-events:none; overflow:hidden; z-index:0;
+}
+
+.heart-fly {
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:fly 6s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes fly {
+  0%{transform:translateY(0) scale(1); opacity:1;}
+  100%{transform:translateY(-110vh) scale(1.5); opacity:0;}
+}
+
+/* Pages */
+.page {
+  display:none; text-align:center;
+  width:90%; max-width:400px;
+  background: rgba(255,255,255,0.15);
+  padding:30px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  z-index:1;
+  position: relative;
+}
+
+.page.active{display:block;}
+h1{margin-bottom:12px;} p{margin-bottom:20px;}
+.name{font-size:20px;font-weight:bold;margin-bottom:10px;}
+
+/* Buttons */
+button {
+  padding:12px 26px;
+  border:none; border-radius:30px;
+  font-size:16px; cursor:pointer;
+  transition: all 0.2s ease;
+}
+
+#yes {background:white; color:#ff4d6d; font-weight:bold;}
+#no {background:#ff1e4d;color:white;position:absolute;}
+
+.buttons {position:relative;height:120px;}
+
+/* Gallery */
+.gallery {
+  display:grid; grid-template-columns:repeat(2,1fr); gap:10px;
+}
+
+.gallery img {
+  width:100%; height:150px; object-fit:cover; border-radius:12px;
+}
+
+/* Heart animation */
+.heart {
+  font-size:38px; animation:pulse 1s infinite;
+}
+@keyframes pulse { 0%{transform:scale(1);}50%{transform:scale(1.2);}100%{transform:scale(1);}}
+
+/* GIF styling */
+.gif {
+  width:150px; height:150px; object-fit:cover; margin:10px auto;
+  border-radius:12px; border:2px solid white;
+}
+
+@media(max-width:480px){ h1{font-size:24px;} }
+</style>
+</head>
+<body>
+
+<!-- Flying Hearts -->
+<div class="flying-hearts" id="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="heart">❤️</div>
+  <div class="name">Bhavisha ❤️</div>
+  <h1>Will You Be My Valentine?</h1>
+  <p>You make my heart skip a beat 💕</p>
+
+  <div class="buttons">
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 💔</button>
+  </div>
+  <img src="https://media.giphy.com/media/3o6ZsYiLhhx1gEONH6/giphy.gif" class="gif" alt="Valentine GIF">
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="heart">💖</div>
+  <h1>Yay Bhavisha! 😍</h1>
+  <p>I knew you would say yes ❤️</p>
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" class="gif" alt="Love GIF">
+  <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 - Gallery -->
+<div class="page" id="page3">
+  <h1>Our Memories 📸</h1>
+  <p>Every moment with you is special 💕</p>
+
+  <div class="gallery">
+    <img src="photo1.jpg" alt="Memory 1">
+    <img src="photo2.jpg" alt="Memory 2">
+  </div>
+
+  <button onclick="nextPage(4)">Next ➜</button>
+</div>
+
+<!-- PAGE 4 - Cute Message -->
+<div class="page" id="page4">
+  <div class="heart">💞💞💞</div>
+  <h1>You Make Me Smile 😘</h1>
+  <p>Every day with you is magical ✨</p>
+  <img src="https://media.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif" class="gif" alt="Smile GIF">
+  <button onclick="nextPage(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 - Final Love Message -->
+<div class="page" id="page5">
+  <div class="heart">❤️❤️❤️</div>
+  <h1>I Love You Bhavisha 💕</h1>
+  <p>Happy Valentine’s Day 😘</p>
+  <img src="https://media.giphy.com/media/xT0xezQGU5xCDJuCPe/giphy.gif" class="gif" alt="Love GIF">
+</div>
+
+<script>
+// Flying hearts JS
+const heartsContainer = document.getElementById("hearts");
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart-fly");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (16 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  heartsContainer.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,400);
+
+// Page switch
+document.getElementById("yes").onclick = () => nextPage(2);
+function nextPage(n){
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+}
+
+// NO button click effect
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+function moveNo(){
+  const box = document.querySelector(".buttons");
+  const x = Math.random() * (box.clientWidth - noBtn.offsetWidth);
+  const y = Math.random() * (box.clientHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// Click effect: shrink No, grow Yes, move No
+noBtn.addEventListener("click", () => {
+  // Shrink No
+  let noScale = parseFloat(noBtn.dataset.scale || 1);
+  noScale *= 0.85; // 15% smaller
+  noBtn.dataset.scale = noScale;
+  noBtn.style.transform = `scale(${noScale})`;
+
+  // Grow Yes
+  let yesScale = parseFloat(yesBtn.dataset.scale || 1);
+  yesScale *= 1.15; // 15% bigger
+  yesBtn.dataset.scale = yesScale;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  // Move No
+  moveNo();
+});
+</script>
+</body>
+</html>
